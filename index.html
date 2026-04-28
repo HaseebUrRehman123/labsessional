@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Relief Management Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="authApp" class="auth-app">
+    <div class="auth-bg" aria-hidden="true"></div>
+    <section class="auth-card" role="region" aria-label="Authentication">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DR</div>
+        <div>
+          <h1 class="brand-title">Disaster Relief Portal</h1>
+          <p class="brand-sub">Coordinate. Respond. Save lives.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication Forms">
+        <button id="showLoginTab" class="tab active" role="tab" aria-selected="true" aria-controls="loginFormWrap">Login</button>
+        <button id="showSignupTab" class="tab" role="tab" aria-selected="false" aria-controls="signupFormWrap">Sign Up</button>
+      </div>
+
+      <div id="loginFormWrap" class="auth-panel" role="tabpanel">
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="admin@example.com" required>
+            <p id="loginEmailError" class="error-text" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" required minlength="6">
+            <p id="loginPasswordError" class="error-text" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="primary-btn block">Login</button>
+          <p id="loginError" class="error-text" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="signupFormWrap" class="auth-panel" role="tabpanel" hidden>
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="signupName">Admin Name</label>
+            <input id="signupName" type="text" placeholder="Your name" required minlength="2">
+            <p id="signupNameError" class="error-text" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="admin@example.com" required>
+            <p id="signupEmailError" class="error-text" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6">
+            <p id="signupPasswordError" class="error-text" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="primary-btn block">Create Admin</button>
+          <p id="signupError" class="error-text" aria-live="polite"></p>
+          <p id="signupSuccess" class="success-text" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="dashboardApp" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark sm" aria-hidden="true">DR</div>
+        <div>
+          <p class="sb-title">Relief Portal</p>
+          <p class="sb-sub">NGO Operations</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ico" aria-hidden="true">▦</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="operations">
+          <span class="nav-ico" aria-hidden="true">⛑</span><span>Operations</span>
+          <span class="nav-badge" id="navTaskCount">0</span>
+        </button>
+        <button class="nav-item" data-view="volunteers">
+          <span class="nav-ico" aria-hidden="true">☺</span><span>Volunteers</span>
+          <span class="nav-badge" id="navVolCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar" aria-hidden="true">A</div>
+          <div class="user-meta">
+            <p class="user-name" id="adminIdentity">Admin</p>
+            <p class="user-role">Administrator</p>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="sidebarToggle" class="icon-btn topbar-toggle" aria-label="Toggle Navigation">☰</button>
+        <div>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <p class="page-sub" id="pageSub">Overview of relief operations</p>
+        </div>
+        <div class="topbar-right">
+          <span class="online-pill"><span class="dot"></span> Online</span>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <section class="view" id="viewDashboard">
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="tile-ico tile-ico-tasks" aria-hidden="true">⛑</div>
+            <div>
+              <p class="tile-label">Total Tasks</p>
+              <p class="tile-value" id="statTotalTasks">0</p>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <div class="tile-ico tile-ico-active" aria-hidden="true">●</div>
+            <div>
+              <p class="tile-label">Active</p>
+              <p class="tile-value" id="statActiveTasks">0</p>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <div class="tile-ico tile-ico-pending" aria-hidden="true">◔</div>
+            <div>
+              <p class="tile-label">Pending</p>
+              <p class="tile-value" id="statPendingTasks">0</p>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <div class="tile-ico tile-ico-completed" aria-hidden="true">✓</div>
+            <div>
+              <p class="tile-label">Completed</p>
+              <p class="tile-value" id="statCompletedTasks">0</p>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <div class="tile-ico tile-ico-vol" aria-hidden="true">☺</div>
+            <div>
+              <p class="tile-label">Volunteers</p>
+              <p class="tile-value" id="statTotalVolunteers">0</p>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <div class="tile-ico tile-ico-avail" aria-hidden="true">✓</div>
+            <div>
+              <p class="tile-label">Available</p>
+              <p class="tile-value" id="statAvailableVolunteers">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-split">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Priority Distribution</h2>
+            </div>
+            <div class="priority-bars" id="priorityBars"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Recent Tasks</h2>
+              <button class="link-btn" data-goto="operations">View all →</button>
+            </div>
+            <div class="recent-list" id="recentTasks"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Recent Volunteers</h2>
+              <button class="link-btn" data-goto="volunteers">View all →</button>
+            </div>
+            <div class="recent-list" id="recentVolunteers"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Operations View -->
+      <section class="view" id="viewOperations" hidden>
+        <div class="ops-controls">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="taskSearchInput" type="text" placeholder="Search by task title..." aria-label="Search tasks by title">
+          </div>
+          <div class="priority-tabs" role="tablist" aria-label="Priority Filters">
+            <button class="pill-tab active" data-priority="All" role="tab" aria-selected="true">All</button>
+            <button class="pill-tab" data-priority="Critical" role="tab" aria-selected="false">Critical</button>
+            <button class="pill-tab" data-priority="High" role="tab" aria-selected="false">High</button>
+            <button class="pill-tab" data-priority="Medium" role="tab" aria-selected="false">Medium</button>
+          </div>
+        </div>
+
+        <div class="kanban">
+          <div class="kanban-col" data-status="Pending">
+            <div class="col-head col-head-pending">
+              <span class="col-title">Pending</span>
+              <span class="col-count" id="countPending">0</span>
+            </div>
+            <div class="col-list" id="colPending"></div>
+            <p class="col-empty" id="emptyPending" hidden>No pending tasks</p>
+          </div>
+          <div class="kanban-col" data-status="Active">
+            <div class="col-head col-head-active">
+              <span class="col-title">Active</span>
+              <span class="col-count" id="countActive">0</span>
+            </div>
+            <div class="col-list" id="colActive"></div>
+            <p class="col-empty" id="emptyActive" hidden>No active tasks</p>
+          </div>
+          <div class="kanban-col" data-status="Completed">
+            <div class="col-head col-head-completed">
+              <span class="col-title">Completed</span>
+              <span class="col-count" id="countCompleted">0</span>
+            </div>
+            <div class="col-list" id="colCompleted"></div>
+            <p class="col-empty" id="emptyCompleted" hidden>No completed tasks</p>
+          </div>
+        </div>
+
+        <button id="openTaskModalBtn" class="fab" aria-label="Create Task" title="Create Task">+</button>
+      </section>
+
+      <!-- Volunteers View -->
+      <section class="view" id="viewVolunteers" hidden>
+        <div class="volunteers-head">
+          <div class="vh-stat">
+            <p class="vh-label">Total Volunteers</p>
+            <p class="vh-value" id="volunteerCount">0</p>
+          </div>
+          <div class="vh-stat">
+            <p class="vh-label">Available</p>
+            <p class="vh-value vh-green" id="volAvailable">0</p>
+          </div>
+          <div class="vh-stat">
+            <p class="vh-label">On Task</p>
+            <p class="vh-value vh-amber" id="volOnTask">0</p>
+          </div>
+          <button id="openVolunteerModalBtn" class="primary-btn">+ Register Volunteer</button>
+        </div>
+
+        <div class="volunteer-grid" id="volunteerList"></div>
+        <div id="volunteerEmpty" class="empty-state" hidden>
+          <p class="empty-title">No volunteers registered</p>
+          <p class="empty-sub">Add volunteers to start assigning them to tasks.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="taskModalOverlay" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-header">
+        <h2 id="taskModalTitle">Create Task</h2>
+        <button type="button" class="icon-btn" id="closeTaskModalBtn" aria-label="Close">✕</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <div class="field">
+          <label for="taskTitle">Title <span class="required-star">*</span></label>
+          <input id="taskTitle" type="text" placeholder="e.g. Distribute water in District 7" required minlength="5">
+          <p id="taskTitleError" class="error-text" aria-live="polite"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" required>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskMinVolunteers">Minimum Volunteers</label>
+            <input id="taskMinVolunteers" type="number" min="1" value="1" required>
+            <p id="taskMinVolunteersError" class="error-text" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="taskDescription">Description <span class="required-star">*</span></label>
+          <textarea id="taskDescription" maxlength="200" placeholder="Describe the task, location, and urgency (max 200 chars)" required></textarea>
+          <div class="textarea-foot">
+            <p id="taskDescriptionError" class="error-text" aria-live="polite"></p>
+            <p id="taskDescriptionCounter" class="char-counter">0 / 200</p>
+          </div>
+        </div>
+
+        <fieldset class="skills-fieldset">
+          <legend>Required Skills</legend>
+          <div id="taskSkillsWrap" class="skills-grid"></div>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelTaskModalBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="volunteerModalOverlay" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="volunteerModalTitle">
+      <div class="modal-header">
+        <h2 id="volunteerModalTitle">Register Volunteer</h2>
+        <button type="button" class="icon-btn" id="closeVolunteerModalBtn" aria-label="Close">✕</button>
+      </div>
+      <form id="volunteerForm" novalidate>
+        <div class="field">
+          <label for="volunteerName">Name <span class="required-star">*</span></label>
+          <input id="volunteerName" type="text" placeholder="Full name" required>
+          <p id="volunteerNameError" class="error-text" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="volunteerEmail">Email <span class="required-star">*</span></label>
+          <input id="volunteerEmail" type="email" placeholder="volunteer@example.com" required>
+          <p id="volunteerEmailError" class="error-text" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="skills-fieldset">
+          <legend>Skills <span class="required-star">*</span></legend>
+          <div id="volunteerSkillsWrap" class="skills-grid"></div>
+          <p id="volunteerSkillsError" class="error-text" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelVolunteerModalBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
